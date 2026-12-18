@@ -65,6 +65,8 @@ Run the sweep *before* writing the handoff, not after. Walk the session's diffs 
 
 Then check the area docs. If the session changed what the code does, edit the area doc now, so its present-tense claims stay true.
 
+Then check the plans. If the session landed work, or saw something a plan was waiting to see, update that plan's statuses now. See [Keeping a plan true](plans.md#keeping-a-plan-true).
+
 Only *then* write the handoff. This keeps the decision out of the handoff's "Critical context" (where it doesn't belong) and puts it in its permanent home at the moment you can write it best.
 
 Why at handoff time? Two failure modes this closes:

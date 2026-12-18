@@ -78,7 +78,7 @@ The set of subcommands, flags, and arguments a binary exposes. Distinct from int
 
 ## Status (decision / spike / plan)
 
-A line near the top of a decision, spike, or plan that names its lifecycle state. It's a claim about the code, so verify it before setting it. Decision statuses: `Proposed` → `Accepted (YYYY-MM-DD)` or `Accepted (partial) (YYYY-MM-DD)` → `Superseded by Decision NNNN (YYYY-MM-DD)` or `Withdrawn (YYYY-MM-DD)`. Plan statuses: `Proposed` → `Active` → `Implemented (YYYY-MM-DD)`, plus `Deferred` and `Withdrawn (YYYY-MM-DD)`. Spike statuses: `Open` → `Resolved (YYYY-MM-DD) — <one-line outcome>`.
+A line near the top of a decision, spike, or plan that names its lifecycle state. It's a claim about the code, so verify it before setting it. A plan's status is [kept true as the work lands](plans.md#keeping-a-plan-true). Decision statuses: `Proposed` → `Accepted (YYYY-MM-DD)` or `Accepted (partial) (YYYY-MM-DD)` → `Superseded by Decision NNNN (YYYY-MM-DD)` or `Withdrawn (YYYY-MM-DD)`. Plan statuses: `Proposed` → `Active` → `Implemented (YYYY-MM-DD)`, plus `Deferred` and `Withdrawn (YYYY-MM-DD)`. Spike statuses: `Open` → `Resolved (YYYY-MM-DD) — <one-line outcome>`.
 
 ## Migration table
 

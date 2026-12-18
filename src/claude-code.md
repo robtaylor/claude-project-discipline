@@ -24,8 +24,8 @@ The full text is in [`starter/CLAUDE.md.snippet`](https://github.com/robtaylor/c
 The snippet covers:
 
 1. Where each kind of doc lives.
-2. The immutable-decision rule and the `doctool.py` commands.
-3. The smell tests (handoff overflow, current state in decisions, plans in the wrong place, plan stagnation).
+2. The immutable-decision rule, the rule that a plan is updated in the same change as the work it tracks, and the `doctool.py` commands.
+3. The smell tests (handoff overflow, current state in decisions, plans in the wrong place, plan stagnation, plan statuses that have drifted).
 4. Override notes for the YAML/database default of various skill toolkits.
 5. A pointer to `docs/prose-style.md` and back to this repo for the long-form discipline.
 
