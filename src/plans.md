@@ -110,6 +110,30 @@ Plans are updated **in place** as work lands. A common pattern:
 
 The pattern: bold the status, name the commit, say what shipped. The plan becomes a readable history once enough of it is filled in.
 
+## Keeping a plan true
+
+A plan's status lines are claims, as a decision's status is. They go stale quietly, because nothing breaks when they do. It happens in five ways:
+
+- **The summary drifts from the detail.** A workstream's status is updated and the plan's top `**Status:**` line or its "Where things stand" isn't. The plan's first screen then says less is done than its workstreams do.
+- **The date stays behind.** An entry under "Where things stand" is newer than the date in its heading, so a reader takes the whole section for older than it is.
+- **A criterion is met and nobody marks it.** A workstream's status says a thing was done or seen, and its exit criterion or its phase box still reads as open.
+- **Two plans track the same thing.** Work lands under one plan, which is updated. A second plan that said how far the work had got goes on saying "to do".
+- **A plan waits on something that has already happened.** "Waits on pull request 37" stays in the plan after pull request 37 merges, because the merge belonged to another thread of work.
+
+So update the plan in the same change as the work:
+
+1. The workstream's status. Mark each exit criterion the change meets as met, with the date and how it was seen, and tick each phase box it meets.
+2. The plan's top status line and its "Where things stand". They summarise the workstreams and must agree with them. Set the date in that heading to the day you change the section.
+3. Every other plan that says how far the same work has got, or waits on it. Search `docs/plans/` for the workstream's name, the pull request's number and the thing itself before calling the work done.
+
+Some things can only be seen once a change is live, such as a deploy. They go into the plan as soon as they are seen.
+
+A plan that depends on another plan's work links to that workstream and says what it waits for. Each sentence that also says how far the other has got is one more place to update, so write few of them.
+
+When every phase exit criterion is met, [archive the plan](#archiving-a-finished-plan). If the plan has to wait for something more, that is an exit criterion: add it.
+
+The [CLAUDE.md snippet](claude-code.md#the-claudemd-snippet) carries the rule and a smell test for each of the five.
+
 ## Scheduling vs. design split
 
 A subtle but load-bearing rule: **plans schedule; decisions decide; the reference describes.**
