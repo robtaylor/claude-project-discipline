@@ -124,7 +124,7 @@ This keeps the record trustworthy. A reader can rely on `Accepted` meaning "in e
 
 ## Numbering and the index
 
-Use sequential zero-padded numbers: `0001-foo.md`, `0002-bar.md`. The number is a **stable ID** cited from docs, code, and commits. Don't reuse numbers and don't renumber, even when a record moves to `archive/`.
+Use sequential zero-padded numbers: `0001-foo.md`, `0002-bar.md`. The number is a **stable ID** cited from docs, code, and commits. Don't reuse numbers and don't renumber, even when a record moves to `archive/`. The one exception is a record that has not landed and whose number another branch landed first: two branches each took the next number, and the second to land has to move. `uv run docs/scripts/doctool.py renumber <file.md>` gives it the next free number, and moves its index row and every link to it. The words "Decision NNNN" in prose are left for you to change.
 
 Keep the number out of the reading title. The `# H1` and the `SUMMARY.md` link text are what readers see.
 
