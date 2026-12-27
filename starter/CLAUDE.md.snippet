@@ -94,8 +94,9 @@ Keep **one handoff per active thread of work**, not one globally.
    done-this-session, open follow-ups, critical context, verification
    command. Skip it if the session ended at a clean stopping point.
 
-**At session start (resuming work):** read the handoff for the thread
-you're resuming. Run its verification command first to confirm the
+**At session start (resuming work):** run
+`/resume_handoff <topic>`. If that skill isn't installed, read the
+thread's handoff, run its verification command first to confirm the
 claimed state matches reality, then proceed with its next-up item.
 
 **At resolution:** migrate every load-bearing piece of the handoff into
@@ -107,9 +108,9 @@ The migration table is in `docs/handoff-discipline.md`.
 
 ### Override for skill toolkit defaults
 
-Various Claude Code skill toolkits (`create_handoff`, `resume_handoff`,
-etc.) default to YAML format under `thoughts/shared/handoffs/` with
-database indexing. **That doesn't apply here.** Override:
+Various Claude Code skill toolkits (`create_handoff` etc.) default to
+YAML format under `thoughts/shared/handoffs/` with database indexing.
+**That doesn't apply here.** Override:
 
 - Format: markdown.
 - Location: `docs/handoffs/<topic>-handoff.md`.

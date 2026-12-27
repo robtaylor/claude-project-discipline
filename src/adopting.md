@@ -8,6 +8,10 @@ Three steps. Five minutes if your project is fresh. Longer for an existing proje
 # from this repo's root
 cp -r starter/docs/* /path/to/your-project/docs/
 cp -n starter/CHANGELOG.md /path/to/your-project/   # skip if you already have one
+
+# resume_handoff skill for Claude Code; skip if it's already in ~/.claude/skills/
+mkdir -p /path/to/your-project/.claude/skills
+cp -r starter/.claude/skills/* /path/to/your-project/.claude/skills/
 ```
 
 That gives your project:
