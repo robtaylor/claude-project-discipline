@@ -11,7 +11,7 @@ This discipline emerged from many months of human-and-Claude-Code collaboration.
 
 ## What Claude Code needs explicit help with
 
-- **Skill toolkit defaults.** Various Claude Code skill toolkits (the `create_handoff` / `resume_handoff` family) default to YAML under `thoughts/shared/handoffs/` with database indexing. These overrides need to be in `CLAUDE.md` so Claude picks the project convention over the skill default. The starter snippet handles this.
+- **Skill toolkit defaults.** Various Claude Code skill toolkits (the `create_handoff` family) default to YAML under `thoughts/shared/handoffs/` with database indexing. These overrides need to be in `CLAUDE.md` so Claude picks the project convention over the skill default. The starter snippet handles this.
 - **Knowing when *not* to write a handoff.** Without a hint, Claude tends to write one at every session end. The CLAUDE.md snippet says "skip the handoff if the session ended at a clean stopping point."
 - **Distinguishing decision-worthy from commit-message-worthy.** Without a hint, Claude tends to write decision records for trivial choices. The CLAUDE.md snippet includes the test: *would someone six months from now wonder why this was chosen?*
 - **Leaving decision records alone.** Claude's instinct when the code moves is to "update the docs", which means editing the decision. The snippet says to edit the area doc instead and write a new record if the *why* changed.
@@ -33,7 +33,7 @@ The snippet covers:
 
 A few prompts that work well with this convention:
 
-**At session start (resuming work):**
+**At session start (resuming work):** run `/resume_handoff {topic}` if you installed the starter's skill, or:
 > Read `docs/handoffs/{topic}-handoff.md`. Run its verification command and confirm the result matches, then proceed with the next-up item.
 
 **At session end (work in progress, partial state):**
@@ -66,4 +66,4 @@ Nothing here conflicts with the broader Claude Code conventions you might alread
 
 - **CLAUDE.md as the primary instructions file.** Yes — this discipline lives in `CLAUDE.md`.
 - **Memory systems** (the `~/.claude/memory/` user-memory pattern). Memory and decision records cover different things: memory is *cross-project, about the user and their preferences*; decisions are *project-specific, about the code and its design*. They don't compete.
-- **Skill toolkits** (`create_handoff` etc.). These work fine with the convention as long as the directory and format overrides are in `CLAUDE.md`.
+- **Skill toolkits.** The starter's `resume_handoff` skill follows the convention. For others, see "Skill toolkit defaults" above.

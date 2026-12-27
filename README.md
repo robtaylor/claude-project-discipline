@@ -37,6 +37,9 @@ The discipline closes the gap by giving each kind of content a stable home with 
 # 1. Copy the starter templates into your project
 cp -r starter/docs/* /path/to/your-project/docs/
 cp -n starter/CHANGELOG.md /path/to/your-project/
+# optional Claude Code skill; skip if it's already in ~/.claude/skills/
+mkdir -p /path/to/your-project/.claude/skills
+cp -r starter/.claude/skills/* /path/to/your-project/.claude/skills/
 
 # 2. Append the CLAUDE.md snippet to your project's CLAUDE.md
 cat starter/CLAUDE.md.snippet >> /path/to/your-project/CLAUDE.md
@@ -47,7 +50,7 @@ cat starter/CLAUDE.md.snippet >> /path/to/your-project/CLAUDE.md
 cd /path/to/your-project && uv run docs/scripts/doctool.py lint
 ```
 
-The discipline is prose, templates, and a habit. The one optional tool, `docs/scripts/doctool.py` (stdlib Python), lints the layout, archives finished plans and superseded decisions with every link repointed, and creates new docs from their templates. The skill activations (`create_handoff`, `resume_handoff`) from various Claude Code toolkits work *with* this convention if you point them at `docs/handoffs/`.
+The discipline is prose, templates, and a habit. The one optional tool, `docs/scripts/doctool.py` (stdlib Python), lints the layout, archives finished plans and superseded decisions with every link repointed, and creates new docs from their templates. The starter also ships a `resume_handoff` skill for Claude Code, which picks up a thread from `docs/handoffs/`. A `create_handoff` skill from another toolkit works *with* this convention if you point it at the same place.
 
 See [Adopting this](src/adopting.md) for a walk-through, including how to migrate a project from the older `docs/adr/` layout.
 
