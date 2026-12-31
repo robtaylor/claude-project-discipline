@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 jobs:
-  doctool:
+  tools:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +21,7 @@ jobs:
       - name: Link-check the book
         run: uv run starter/docs/scripts/doctool.py --root . --docs src lint --strict
       - name: Ruff
-        run: uvx ruff check starter/docs/scripts/doctool.py tests/
+        run: uvx ruff check starter/docs/scripts/doctool.py starter/home/.claude/hooks/ tests/
 
   book:
     runs-on: ubuntu-latest

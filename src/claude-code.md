@@ -29,6 +29,49 @@ The snippet covers:
 4. Override notes for the YAML/database default of various skill toolkits.
 5. A pointer to `docs/prose-style.md` and back to this repo for the long-form discipline.
 
+## Handoffs across compaction
+
+In a long session, Claude Code compacts the conversation into a summary, and the summary can drop detail. That's a session boundary in all but name, so the same tool helps: write the handoff before compaction, reread it after. The starter ships an optional hook that asks Claude to do both, and the session carries on throughout.
+
+- **Before compaction**, the hook asks for the handoff when it estimates that 50K tokens or fewer are left. It asks once per compaction cycle, including in the middle of a long turn. Claude skips it if no work is in progress.
+- **After compaction**, manual `/compact` included, the hook names the handoffs this session wrote. It tells Claude to reread the one for its thread, check the summary against the repo, and search the transcript for anything still missing.
+
+The handoff follows the normal rules. A thread still has at most one, and it's folded and deleted at resolution.
+
+### Installing the hook
+
+Install it in `~/.claude`, where it covers every project. Status lines are personal, and a project-level one would replace each teammate's own.
+
+```sh
+# from this repo's root
+mkdir -p ~/.claude/hooks ~/.claude/rules
+cp starter/home/.claude/hooks/compaction-handoff.py ~/.claude/hooks/
+cp starter/home/.claude/rules/compaction-handoff.md ~/.claude/rules/
+```
+
+Then merge this into `~/.claude/settings.json`, keeping any hooks you already have:
+
+```json
+{{#include ../starter/home/.claude/settings.compaction-handoff.json}}
+```
+
+Hooks don't receive context usage, but the status line does, which is why the settings include one. If you already have a status line, keep it and have your script pass its input on:
+
+```sh
+input=$(cat)
+printf '%s' "$input" | uv run ~/.claude/hooks/compaction-handoff.py save-usage >/dev/null
+```
+
+The rule file matters. The hook's messages can appear next to an unrelated tool result, and without the rule Claude sometimes ignores them as injected text.
+
+### Limits
+
+- The point where auto-compaction triggers is measured, not documented. If a later Claude Code version moves it, adjust `COMPACTION_RESERVE` in the script.
+- The saved count lags a little behind the real one, so a run of very large tool results can reach compaction before the handoff is written. Raise `HANDOFF_HEADROOM` if that happens often.
+- With an auto-compact window near the 100K minimum, the request can come as soon as the session starts.
+- Sessions without a status line, such as `claude -p`, get no request.
+- The hook records files that end in `handoff.md` or sit directly in a `handoffs/` directory, when Claude writes them with its file tools. The message after compaction doesn't name any others.
+
 ## Useful one-shot prompts
 
 A few prompts that work well with this convention:

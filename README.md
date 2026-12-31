@@ -50,7 +50,11 @@ cat starter/CLAUDE.md.snippet >> /path/to/your-project/CLAUDE.md
 cd /path/to/your-project && uv run docs/scripts/doctool.py lint
 ```
 
-The discipline is prose, templates, and a habit. The one optional tool, `docs/scripts/doctool.py` (stdlib Python), lints the layout, archives finished plans and superseded decisions with every link repointed, and creates new docs from their templates. The starter also ships a `resume_handoff` skill for Claude Code, which picks up a thread from `docs/handoffs/`. A `create_handoff` skill from another toolkit works *with* this convention if you point it at the same place.
+The discipline is prose, templates, and a habit. Three optional tools support it:
+
+- **`docs/scripts/doctool.py`** (stdlib Python, per project) lints the layout, archives finished plans and superseded decisions with every link repointed, and creates new docs from their templates.
+- **The `resume_handoff` skill** (Claude Code, per project or in `~/.claude`) picks up a thread from `docs/handoffs/`. A `create_handoff` skill from another toolkit works *with* this convention if you point it at the same place.
+- **The compaction hook** (Claude Code, in `~/.claude` only) asks for a handoff before a long conversation is compacted, and has Claude reread it afterwards. See [Handoffs across compaction](src/claude-code.md#handoffs-across-compaction).
 
 See [Adopting this](src/adopting.md) for a walk-through, including how to migrate a project from the older `docs/adr/` layout.
 
@@ -63,7 +67,7 @@ mdbook build           # static site under book/
 
 [`mdbook`](https://rust-lang.github.io/mdBook/) install: `cargo install mdbook` or `brew install mdbook`.
 
-## Testing the tool
+## Testing the tools
 
 ```sh
 uv run --with pytest pytest tests/

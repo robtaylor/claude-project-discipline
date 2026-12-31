@@ -114,6 +114,8 @@ When you do need to write one, use this skeleton, shipped as [`starter/docs/hand
 
 The starter ships an optional `resume_handoff` skill for Claude Code, in `starter/.claude/skills/resume_handoff/`. `/resume_handoff <topic>` does the session-start steps: read the handoff, check it against the repo, and continue with the next-up item. Reading the handoff by hand works just as well.
 
+Compaction inside a long session is a boundary too, and an optional hook covers it. See [Handoffs across compaction](claude-code.md#handoffs-across-compaction).
+
 `create_handoff` skills from other toolkits may default to another format and location. The project's convention takes precedence.
 
 The CLAUDE.md snippet in this repo's `starter/CLAUDE.md.snippet` includes the override note so Claude Code picks it up automatically.

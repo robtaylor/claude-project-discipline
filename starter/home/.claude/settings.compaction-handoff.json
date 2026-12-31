@@ -1,0 +1,42 @@
+{
+  "statusLine": {
+    "type": "command",
+    "command": "uv run $HOME/.claude/hooks/compaction-handoff.py save-usage"
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run $HOME/.claude/hooks/compaction-handoff.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run $HOME/.claude/hooks/compaction-handoff.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "uv run $HOME/.claude/hooks/compaction-handoff.py",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

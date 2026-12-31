@@ -93,6 +93,10 @@ Point `book.toml`'s `src` at `docs/`, write a `SUMMARY.md`, and you're done. A g
 
 For projects that prefer Python-flavoured tooling, [MkDocs](https://www.mkdocs.org/) (with the Material theme) is an equally good choice and renders the same content with no changes.
 
+## Optional — handoffs across compaction
+
+The starter has a Claude Code hook that asks for a handoff before the conversation is compacted, and has Claude reread it afterwards. It installs once in `~/.claude`, not per project. See [Handoffs across compaction](claude-code.md#handoffs-across-compaction).
+
 ## Optional — lint in CI
 
 ```yaml
